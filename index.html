@@ -1,237 +1,382 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>SPAN 2102 · Lunes 30 de noviembre · Cláusulas con si</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cláusulas con si &middot; SPAN 2102</title>
 <style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--ink:#1c1917;--bg:#faf9f7;--card:#fff;--mid:#57534e;--rule:#d6d3d1;--brand:#461D7C;--brand-soft:#f1ecf8;--ok:#1b5e20;--ok-bg:#e8f5e9;--bad:#b71c1c;--bad-bg:#fdecea;--ojo:#7a4f01;--ojo-bg:#fdf6e3;--fs:18px}
-body{font-family:Verdana,Arial,Helvetica,sans-serif;font-size:var(--fs);line-height:1.75;color:var(--ink);background:var(--bg)}
-body.lg{--fs:21px}body.xl{--fs:25px}
-.skip{position:absolute;top:-100px;left:0;background:var(--brand);color:#fff;padding:10px 18px;z-index:99}
-.skip:focus{top:0}
-.tools{position:sticky;top:0;z-index:50;background:var(--card);border-bottom:2px solid var(--rule);padding:8px 18px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.tools .lbl{font-size:13px;font-weight:700;color:var(--mid);text-transform:uppercase;letter-spacing:.04em}
-.btn{font-family:inherit;font-size:15px;padding:7px 13px;border:2px solid #78716c;border-radius:6px;background:var(--card);color:var(--ink);cursor:pointer}
-.btn:hover{border-color:var(--brand)}
-.btn[aria-current="true"],.btn.main{background:var(--brand);border-color:var(--brand);color:#fff}
-.btn:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
-.saved{margin-left:auto;font-size:14px;color:var(--mid)}
-.wrap{max-width:900px;margin:0 auto;padding:22px 18px 70px}
-header.top{background:var(--brand);color:#fff;border-radius:12px;padding:22px;margin-bottom:20px}
-header.top h1{font-size:1.5em;line-height:1.3}
-header.top p{opacity:.92;margin-top:4px}
-.meta{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:.92em}
-.meta input{margin-left:6px;width:13em}
-nav.pasos{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:12px 16px;margin-bottom:22px}
-nav.pasos ol{margin-left:24px;font-size:.93em;columns:2 280px}
-nav.pasos a{color:var(--brand);font-weight:700}
-section.paso{background:var(--card);border:1px solid var(--rule);border-radius:12px;margin-bottom:26px;overflow:hidden}
-.paso-h{background:var(--brand-soft);border-bottom:2px solid var(--brand);padding:12px 18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
-.paso-h h2{font-size:1.1em;color:var(--brand)}
-.min{font-size:.85em;color:var(--mid);white-space:nowrap}
-.paso-b{padding:16px 18px}
-.paso-b>*+*{margin-top:12px}
-.gloss{display:block;color:#57534e;font-style:italic;font-size:.9em}
-.box{border-left:5px solid var(--brand);background:var(--brand-soft);border-radius:0 8px 8px 0;padding:12px 16px}
-.ojo{border-left:5px solid var(--ojo);background:var(--ojo-bg);border-radius:0 8px 8px 0;padding:12px 16px}
-table{border-collapse:collapse;width:100%;font-size:.95em}
-th,td{border:1px solid var(--rule);padding:8px 10px;text-align:left;vertical-align:top}
-th{background:#1c1917;color:#fff}
-ul.plain,ol.plain{margin-left:24px}
-.ex{font-weight:700}
-fieldset{border:1px solid var(--rule);border-radius:8px;padding:10px 14px;margin-top:10px}
-legend{padding:0 6px;font-weight:700}
-.opt{display:flex;gap:10px;align-items:center;padding:5px 6px;border-radius:6px;cursor:pointer}
-.opt:hover{background:var(--brand-soft)}
-input[type=radio]{width:20px;height:20px;accent-color:var(--brand);flex-shrink:0}
-input[type=text],textarea{font-family:inherit;font-size:1em;padding:6px 9px;border:2px solid #78716c;border-radius:6px;width:100%;background:#fff;color:var(--ink)}
-textarea{min-height:92px;resize:vertical}
-.fb{margin-top:8px;padding:8px 12px;border-radius:6px;border-left:5px solid;font-size:.93em}
-.fb.ok{background:var(--ok-bg);border-color:var(--ok)}.fb.bad{background:var(--bad-bg);border-color:var(--bad)}
-.bank{display:flex;flex-wrap:wrap;gap:6px 16px;list-style:none;border:2px solid var(--rule);border-radius:8px;padding:10px 14px;font-weight:700}
-details{border:1px dashed var(--mid);border-radius:8px;padding:10px 14px;font-size:.92em}
-summary{cursor:pointer;font-weight:700}
-label.fld{display:block;font-weight:700}
-@media print{.tools,.skip,nav.pasos,.btn,details{display:none!important}section.paso{break-inside:avoid}body{font-size:12pt;background:#fff}}
+:root{
+  --ink:#14213D; --blue:#2A6F97; --blue-pale:#F2F8FB; --blue-line:#C9D6E0;
+  --green:#4F7A2E; --green-pale:#F4F7F0; --green-line:#D5E0C8;
+  --gold-pale:#FFF8E6; --gold-line:#E8D9A8; --muted:#4A5A6A; --paper:#FFFFFF;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#EEF2F5;color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.65;font-size:16px;}
+.wrap{max-width:820px;margin:0 auto;padding:28px 20px 60px;background:var(--paper);}
+header.hero{border-left:6px solid var(--blue);padding:18px 22px;background:var(--blue-pale);margin-bottom:22px;border-radius:0 6px 6px 0;}
+header.hero h1{margin:0 0 6px;font-size:27px;line-height:1.25;}
+header.hero .meta{margin:0;font-size:15px;color:var(--blue);font-weight:600;}
+header.hero .hello{margin:12px 0 0;font-size:15px;color:var(--muted);}
+h2.sec{font-size:15px;margin:0 0 8px;font-weight:700;}
+.box-gold{padding:12px 16px;background:var(--gold-pale);border:1px solid var(--gold-line);border-radius:6px;font-size:15px;margin:0 0 30px;}
+.box-blue{padding:14px 16px;background:var(--blue-pale);border-left:4px solid var(--blue);border-radius:0 6px 6px 0;margin:0;}
+.box-green{padding:14px 16px;background:var(--green-pale);border:1px solid var(--green-line);border-radius:6px;margin:0;}
+.box-warn{padding:14px 16px;background:var(--gold-pale);border:1px solid var(--gold-line);border-radius:6px;margin:0;}
+.step{margin-bottom:34px;padding-bottom:4px;}
+.step .tag{margin:0 0 4px;font-size:12.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--green);font-weight:700;}
+.step h3{margin:0 0 6px;font-size:20px;}
+.how{margin:0 0 12px;font-size:15px;color:var(--muted);font-style:italic;}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:0 0 14px;}
+th{border:1px solid var(--blue-line);background:#EDF3F7;padding:9px;text-align:left;}
+td{border:1px solid var(--blue-line);padding:6px 9px;vertical-align:top;}
+ol,ul{margin:0 0 14px;padding-left:24px;}
+li{margin-bottom:7px;}
+.es{font-size:16px;}
+footer{border-top:2px solid var(--blue);padding-top:16px;margin-top:10px;font-size:14.5px;color:var(--muted);}
+.pill{display:inline-block;background:#E7EFF5;color:var(--blue);border-radius:20px;padding:2px 11px;font-size:13px;font-weight:600;}
+
+/* ---- campos para escribir ---- */
+input.f{font:inherit;color:var(--ink);background:#FFFDF5;border:none;border-bottom:2px solid var(--gold-line);
+  padding:2px 6px;min-width:120px;width:170px;border-radius:3px 3px 0 0;}
+input.f:focus{outline:none;background:#FFF6D9;border-bottom-color:var(--blue);}
+input.f.wide{width:100%;}
+td input.f{width:100%;min-width:0;background:transparent;border-bottom:1px dashed var(--blue-line);}
+td input.f:focus{background:#FFF6D9;border-bottom-style:solid;border-bottom-color:var(--blue);}
+textarea.f{font:inherit;color:var(--ink);background:#FFFDF5;border:1px solid var(--gold-line);border-radius:6px;
+  width:100%;padding:9px 11px;min-height:78px;resize:vertical;display:block;margin:6px 0 0;}
+textarea.f:focus{outline:none;background:#FFF6D9;border-color:var(--blue);}
+.answer-print{display:none;white-space:pre-wrap;border-bottom:1px solid #999;min-height:1.4em;padding:2px 0;}
+
+/* ---- barra de herramientas ---- */
+.toolbar{position:sticky;top:0;z-index:10;background:#fff;border:1px solid var(--blue-line);border-radius:8px;
+  padding:10px 12px;margin:0 0 24px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+.toolbar button{font:inherit;font-size:14.5px;cursor:pointer;border:1px solid var(--blue-line);background:#F7FAFC;
+  color:var(--ink);border-radius:6px;padding:7px 13px;}
+.toolbar button:hover{background:var(--blue-pale);border-color:var(--blue);}
+.toolbar button.primary{background:var(--blue);border-color:var(--blue);color:#fff;}
+.toolbar button.primary:hover{background:#215B7D;}
+.toolbar .status{font-size:13.5px;color:var(--muted);margin-left:auto;}
+.namebar{margin:0 0 22px;font-size:15px;}
+.namebar label{font-weight:600;margin-right:8px;}
+
+@media print{
+  body{background:#fff;font-size:11.5pt;}
+  .wrap{max-width:none;padding:0;}
+  .step{page-break-inside:avoid;}
+  .toolbar{display:none;}
+  input.f{background:transparent;border-bottom:1px solid #666;}
+  textarea.f{display:none;}
+  .answer-print{display:block;}
+}
+
+details.help{border:1px solid var(--green-line);background:var(--green-pale);border-radius:6px;padding:12px 16px;margin:0 0 12px;}
+details.help summary{cursor:pointer;font-weight:700;font-size:16px;}
+details.help[open] summary{margin-bottom:12px;}
+details.help table{background:#fff;}
+details.help a, footer a{color:var(--blue);font-weight:600;}
+
+.daynav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 24px;}
+.daynav a{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--blue-line);border-radius:8px;padding:14px 16px;background:#F7FAFC;}
+.daynav a:hover{background:var(--blue-pale);border-color:var(--blue);}
+.daynav a.on{background:var(--blue-pale);border:2px solid var(--blue);}
+.daynav .d{display:block;font-size:12.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--green);font-weight:700;}
+.daynav .t{display:block;font-size:17px;font-weight:700;line-height:1.3;margin:2px 0;}
+.daynav .s{display:block;font-size:14px;color:var(--muted);}
+@media (max-width:560px){.daynav{grid-template-columns:1fr;}}
+@media print{.daynav{display:none;}}
 </style>
 </head>
-<body>
-<a class="skip" href="#main">Ir al contenido</a>
-<div id="live" aria-live="polite" style="position:absolute;left:-9999px"></div>
-<div class="tools" role="toolbar" aria-label="Herramientas">
-  <span class="lbl">Texto:</span>
-  <button type="button" class="btn sz" data-s="" aria-current="true" aria-label="Texto normal">A</button>
-  <button type="button" class="btn sz" data-s="lg" aria-label="Texto grande">A+</button>
-  <button type="button" class="btn sz" data-s="xl" aria-label="Texto muy grande">A++</button>
-  <button type="button" class="btn" id="print">Imprimir / PDF</button>
-  <button type="button" class="btn" id="dl">Descargar mis respuestas</button>
-  <button type="button" class="btn" id="clear">Borrar todo</button>
-  <span class="saved" id="saved"></span>
-</div>
-<main id="main" tabindex="-1">
+<body data-page="semana-15-clausulas-con-si">
 <div class="wrap">
-<header class="top">
-  <h1>Cláusulas con <em>si</em>: ¿qué pasaría si…?</h1>
-  <p>SPAN 2102 · Capítulo 18: La actualidad · lunes 30 de noviembre</p>
-  <div class="meta">
-    <label>Nombre <input type="text" id="nombre" data-save autocomplete="name"></label>
-    <label>Sección <input type="text" id="seccion" data-save></label>
-  </div>
+
+<header class="hero">
+  <p class="meta">SPAN 2102 &middot; Semana 15 &middot; Monday, November 30 &middot; Capítulo 18, Nota comunicativa (p. 547)</p>
+  <h1>Cláusulas con <em>si</em>: ¿qué haría usted si&hellip;?</h1>
+  <p class="hello">Before the break you built two tools: the past subjunctive (<em>tuviera</em>) and the conditional (<em>tendría</em>). Today they finally meet in one sentence. If you can say <em>si yo tuviera</em> and <em>yo viajaría</em>, you can already talk about any situation that is not real &mdash; yet.</p>
 </header>
 
-<nav class="pasos" aria-label="Pasos de la clase">
-  <ol>
-    <li><a href="#p1">Para empezar</a></li>
-    <li><a href="#p2">La estructura</a></li>
-    <li><a href="#p3">¿Real o hipotética?</a></li>
-    <li><a href="#p4">Cadena de consecuencias</a></li>
-    <li><a href="#p5">Entrevista</a></li>
-    <li><a href="#p6">Boleto de salida</a></li>
-  </ol>
-</nav>
-
-<section class="paso" id="p1" aria-labelledby="p1h">
-  <div class="paso-h"><h2 id="p1h">Paso 1 · Para empezar</h2><span class="min">5 minutos · en parejas</span></div>
-  <div class="paso-b">
-    <p>Hable con su compañero o compañera. No escriba todavía.
-      <span class="gloss" lang="en">Talk with your partner. Do not write yet.</span></p>
-    <ul class="plain">
-      <li class="ex">¿Qué haría usted si esta semana no tuviera clases?</li>
-      <li class="ex">¿Qué va a hacer si termina todos sus exámenes temprano?</li>
-    </ul>
-    <p>¿Nota la diferencia entre las dos preguntas?
-      <span class="gloss" lang="en">Do you notice the difference between the two questions?</span></p>
-  </div>
-</section>
-
-<section class="paso" id="p2" aria-labelledby="p2h">
-  <div class="paso-h"><h2 id="p2h">Paso 2 · La estructura</h2><span class="min">8 minutos · toda la clase</span></div>
-  <div class="paso-b">
-    <div class="box" lang="en">
-      <p><strong>Two kinds of <em lang="es">si</em> clauses.</strong> The verb after <em lang="es">si</em> tells you which kind it is.</p>
-    </div>
-    <table>
-      <caption class="gloss" lang="en" style="text-align:left;margin-bottom:6px">The two patterns</caption>
-      <tr><th scope="col" lang="en">Situation</th><th scope="col"><span lang="es">Si</span> + …</th><th scope="col" lang="en">Result</th><th scope="col">Ejemplo</th></tr>
-      <tr><td lang="en"><strong>Real or possible</strong><br>It may well happen.</td><td>presente de indicativo</td><td>presente, futuro o mandato</td><td>Si <strong>tengo</strong> tiempo, <strong>veré</strong> el noticiero.<br>Si <strong>tiene</strong> preguntas, <strong>escríbame</strong>.</td></tr>
-      <tr><td lang="en"><strong>Hypothetical</strong><br>Contrary to fact or unlikely.</td><td>imperfecto de subjuntivo</td><td>condicional</td><td>Si <strong>tuviera</strong> tiempo, <strong>vería</strong> el noticiero todos los días.</td></tr>
-    </table>
-    <div class="ojo" lang="en">
-      <p><strong lang="es">¡OJO!</strong> Right after <em lang="es">si</em>, never use the conditional and never use the present subjunctive.</p>
-      <p>Not <span lang="es">«si tendría»</span> and not <span lang="es">«si tenga»</span>. Say <span lang="es"><strong>si tengo</strong></span> or <span lang="es"><strong>si tuviera</strong></span>.</p>
-    </div>
-    <div class="box" lang="en">
-      <p><strong>Quick reminder of the two forms</strong></p>
-      <ul class="plain">
-        <li><strong>Past subjunctive:</strong> the <em lang="es">ellos</em> form of the preterite, minus <em lang="es">-ron</em>, plus <em lang="es">-ra, -ras, -ra, -ramos, -ran</em>. <span lang="es">tuvieron → tuviera · fueron → fuera · pudieron → pudiera · hicieron → hiciera</span></li>
-        <li><strong>Conditional:</strong> the whole infinitive plus <em lang="es">-ía, -ías, -ía, -íamos, -ían</em>. <span lang="es">hablaría · comería · viviría</span>. Irregular stems: <span lang="es">tendr-, podr-, pondr-, saldr-, vendr-, har-, dir-, sabr-, querr-, habr-</span></li>
-      </ul>
-    </div>
-    <p>El orden puede cambiar: <span class="ex">Vería el noticiero todos los días si tuviera tiempo.</span>
-      <span class="gloss" lang="en">The order can change. The verb after si stays the same.</span></p>
-    <p>Ayuda adicional: <a href="https://louis.pressbooks.pub/sustainablespanish/chapter/el-pasado-del-subjuntivo/">El pasado del subjuntivo</a> (libro abierto).
-      <span class="gloss" lang="en">Extra help with the past subjunctive.</span></p>
-  </div>
-</section>
-
-<section class="paso" id="p3" aria-labelledby="p3h">
-  <div class="paso-h"><h2 id="p3h">Paso 3 · ¿Real o hipotética?</h2><span class="min">7 minutos · individual, luego en parejas</span></div>
-  <div class="paso-b">
-    <p>Elija la forma correcta. Después compare sus respuestas con su compañero o compañera y pulse «Revisar».
-      <span class="gloss" lang="en">Choose the correct form. Then compare with your partner and press “Revisar.”</span></p>
-    <div id="quiz"></div>
-    <p><button type="button" class="btn main" id="check">Revisar</button> <span id="score" style="font-weight:700"></span></p>
-  </div>
-</section>
-
-<section class="paso" id="p4" aria-labelledby="p4h">
-  <div class="paso-h"><h2 id="p4h">Paso 4 · Cadena de consecuencias</h2><span class="min">12 minutos · en parejas</span></div>
-  <div class="paso-b">
-    <p>Elijan <strong>una</strong> situación. Una persona empieza la oración. La otra toma el resultado y lo convierte en la nueva condición. Escriban una cadena de cuatro oraciones.
-      <span class="gloss" lang="en">Choose one situation. One person starts. The other takes the result and turns it into the new condition. Write a chain of four sentences.</span></p>
-    <ul class="plain">
-      <li>Si yo fuera alcalde o alcaldesa de Baton Rouge, …</li>
-      <li>Si LSU no tuviera exámenes finales, …</li>
-      <li>Si no existieran las redes sociales, …</li>
-      <li>Si todos los ciudadanos votaran en cada elección, …</li>
-    </ul>
-    <div class="box">
-      <p><strong>Modelo</strong></p>
-      <p>Si no existieran las redes sociales, <strong>leeríamos</strong> más la prensa. →<br>
-         Si <strong>leyéramos</strong> más la prensa, <strong>estaríamos</strong> mejor informados. →<br>
-         Si <strong>estuviéramos</strong> mejor informados, …</p>
-    </div>
-    <p>Palabras útiles del capítulo:<span class="gloss" lang="en">Useful words from the chapter.</span></p>
-    <ul class="bank">
-      <li>los ciudadanos</li><li>el deber</li><li>el derecho</li><li>la ley</li><li>votar</li><li>el gobierno</li><li>la prensa</li><li>el noticiero</li><li>informar</li><li>enterarse de</li><li>la huelga</li><li>la paz</li>
-    </ul>
-    <label class="fld" for="cadena">Nuestra cadena</label>
-    <textarea id="cadena" data-save rows="6" lang="es"></textarea>
-  </div>
-</section>
-
-<section class="paso" id="p5" aria-labelledby="p5h">
-  <div class="paso-h"><h2 id="p5h">Paso 5 · Entrevista</h2><span class="min">12 minutos · en grupos de tres</span></div>
-  <div class="paso-b">
-    <p>Elija tres preguntas. Entreviste a dos compañeros desde su asiento y anote sus respuestas en pocas palabras.
-      <span class="gloss" lang="en">Choose three questions. Interview two classmates from your seat and jot down their answers.</span></p>
-    <table id="entrevista">
-      <tr><th scope="col">Pregunta</th><th scope="col">Compañero/a 1</th><th scope="col">Compañero/a 2</th></tr>
-    </table>
-    <p>Para terminar, cuéntele a la clase una respuesta interesante.
-      <span class="gloss" lang="en">To finish, tell the class one interesting answer. Use the third person.</span></p>
-    <div class="box"><p><strong>Modelo:</strong> Si Daniela fuera senadora, cambiaría la ley de…</p></div>
-  </div>
-</section>
-
-<section class="paso" id="p6" aria-labelledby="p6h">
-  <div class="paso-h"><h2 id="p6h">Paso 6 · Boleto de salida</h2><span class="min">5 minutos · individual</span></div>
-  <div class="paso-b">
-    <p>Escriba dos oraciones originales sobre su vida.
-      <span class="gloss" lang="en">Write two original sentences about your life.</span></p>
-    <label class="fld" for="real">1. Una situación real o posible <span class="gloss" lang="en">si + present → present, future or command</span></label>
-    <textarea id="real" data-save rows="2" lang="es"></textarea>
-    <label class="fld" for="hipo">2. Una situación hipotética <span class="gloss" lang="en">si + past subjunctive → conditional</span></label>
-    <textarea id="hipo" data-save rows="2" lang="es"></textarea>
-    <details>
-      <summary>Si hay tiempo: dos verdades y una mentira</summary>
-      <p>Escriba tres oraciones con <em>si</em> sobre usted: dos verdaderas y una falsa. Su grupo adivina cuál es la mentira.
-        <span class="gloss" lang="en">Write three si sentences about yourself: two true, one false. Your group guesses the lie.</span></p>
-      <label class="fld" for="vm">Mis tres oraciones</label>
-      <textarea id="vm" data-save rows="4" lang="es"></textarea>
-    </details>
-  </div>
-</section>
+<div class="toolbar" role="region" aria-label="Herramientas">
+  <button type="button" id="btn-print" class="primary">Imprimir / Guardar en PDF</button>
+  <button type="button" id="btn-download">Descargar mis respuestas</button>
+  <button type="button" id="btn-clear">Borrar todo</button>
+  <span class="status" id="status" aria-live="polite"></span>
 </div>
-</main>
+<p class="namebar"><label for="student-name">Nombre:</label><input class="f wide" id="student-name" data-k="nombre" style="max-width:320px" autocomplete="name"></p>
+
+<p class="box-gold"><strong>How this page works.</strong> Type your answers straight into it. Everything saves automatically <em>in this browser on this device</em>; it is not sent to me and it is not stored online. For a permanent copy, use <strong>Imprimir / Guardar en PDF</strong> or <strong>Descargar mis respuestas</strong> before you close.</p>
+
+<h2 class="sec">Today you will be able to&hellip;</h2>
+<ul>
+<li>Tell a real or likely situation from a hypothetical one by looking at the verb after <span class="es"><em>si</em></span>.</li>
+<li>Build hypothetical sentences: <span class="es"><em>si</em> + imperfecto de subjuntivo, + condicional</span>.</li>
+<li>Ask and answer <span class="es"><em>¿Qué haría usted si&hellip;?</em></span> and <span class="es"><em>¿En qué circunstancias&hellip;?</em></span></li>
+<li>Say how the news, the city or your own life would be different.</li>
+</ul>
+
+<p class="box-gold"><strong>Bring to class:</strong> your book (pp. 547&ndash;548), the <em>imperfecto de subjuntivo</em> page from Semana 13, and one index card.</p>
+
+<section class="step">
+  <p class="tag">Paso 1 &middot; 6 min</p>
+  <h3>Calentamiento: las dos herramientas</h3>
+  <p class="how">Pairs, out loud first. A says the infinitive, B says the <em>ellos</em> preterite, A turns it into the past subjunctive, B gives the conditional. Then write.</p>
+  <table>
+    <tr><th style="width:19%">Infinitivo</th><th style="width:27%">ellos (pretérito)</th><th style="width:27%">si yo&hellip;</th><th>yo&hellip; (condicional)</th></tr>
+    <tr><td class="es">tener</td><td class="es">tuvieron</td><td class="es">tuviera</td><td class="es">tendría</td></tr>
+    <tr><td class="es">poder</td><td><input class="f"></td><td><input class="f"></td><td><input class="f"></td></tr>
+    <tr><td class="es">ser / ir</td><td><input class="f"></td><td><input class="f"></td><td><input class="f"></td></tr>
+    <tr><td class="es">hacer</td><td><input class="f"></td><td><input class="f"></td><td><input class="f"></td></tr>
+    <tr><td class="es">saber</td><td><input class="f"></td><td><input class="f"></td><td><input class="f"></td></tr>
+    <tr><td class="es">estar</td><td><input class="f"></td><td><input class="f"></td><td><input class="f"></td></tr>
+    <tr><td class="es">vivir</td><td><input class="f"></td><td><input class="f"></td><td><input class="f"></td></tr>
+    <tr><td class="es">decir</td><td><input class="f"></td><td><input class="f"></td><td><input class="f"></td></tr>
+  </table>
+  <details class="help">
+    <summary style="font-size:15px">Ver las respuestas</summary>
+    <p class="es" style="margin:0">pudieron, pudiera, podría &middot; fueron, fuera, sería / iría &middot; hicieron, hiciera, haría &middot; supieron, supiera, sabría &middot; estuvieron, estuviera, estaría &middot; vivieron, viviera, viviría &middot; dijeron, dijera, diría</p>
+  </details>
+</section>
+
+<section class="step">
+  <p class="tag">Paso 2 &middot; 9 min</p>
+  <h3>La estructura: ¿real o hipotética?</h3>
+  <p class="how">We read the box together. Then do part A with a partner: read <em>only</em> the verb you already have, decide which kind of sentence it is, and then write.</p>
+  <div class="box-blue" style="margin-bottom:14px">
+    <p style="margin:0 0 6px"><strong>Two kinds of <span class="es"><em>si</em></span> clauses.</strong> The verb right after <span class="es"><em>si</em></span> tells you which one you are in.</p>
+    <ul style="margin:0">
+      <li><strong>Real or likely</strong> (it may well happen): <span class="es"><em>si</em> + presente de indicativo</span>, and the result in the present, the future or a command.</li>
+      <li><strong>Hypothetical</strong> (not true now, or unlikely): <span class="es"><em>si</em> + imperfecto de subjuntivo</span>, and the result in the conditional.</li>
+    </ul>
+  </div>
+  <table>
+    <tr><th style="width:50%">Real o probable</th><th>Hipotética</th></tr>
+    <tr><td class="es">Si <strong>tengo</strong> tiempo esta noche, <strong>veré</strong> el noticiero.<br><em>(es posible)</em></td><td class="es">Si <strong>tuviera</strong> tiempo, <strong>vería</strong> el noticiero todos los días.<br><em>(pero no tengo tiempo)</em></td></tr>
+    <tr><td class="es">Si usted <strong>tiene</strong> preguntas, <strong>escríbame</strong>.</td><td class="es">Yo no <strong>haría</strong> eso si <strong>fuera</strong> usted.</td></tr>
+  </table>
+  <div class="box-warn" style="margin-bottom:14px">
+    <p style="margin:0 0 8px"><strong>¡OJO!</strong></p>
+    <p style="margin:0 0 8px">The present subjunctive is never used after <span class="es"><em>si</em></span>, and neither is the conditional. Not <span class="es"><em>si tenga</em></span> and not <span class="es"><em>si tendría</em></span>: say <span class="es"><strong>si tengo</strong></span> or <span class="es"><strong>si tuviera</strong></span>.</p>
+    <p style="margin:0">The two halves can trade places. The verb that follows <span class="es"><em>si</em></span> does not change: <span class="es"><em>Vería el noticiero todos los días <strong>si tuviera</strong> tiempo</em></span>.</p>
+  </div>
+  <p><strong>A. Complete.</strong> Not every sentence is hypothetical.</p>
+  <ol class="es">
+    <li>Si mañana yo <input class="f"> (tener) tiempo, voy a ver el noticiero.</li>
+    <li>Si yo <input class="f"> (ser) gobernadora de Luisiana, bajaría el costo de la universidad.</li>
+    <li>Si los ciudadanos no votan, nada <input class="f"> (cambiar).</li>
+    <li>Si <input class="f"> (haber) menos tráfico en Baton Rouge, llegaríamos a clase a tiempo.</li>
+    <li>Usted <input class="f"> (estar) mejor informado si leyera la prensa todos los días.</li>
+    <li>Si usted <input class="f"> (tener) alguna pregunta, escríbame un correo.</li>
+  </ol>
+  <details class="help">
+    <summary style="font-size:15px">Ver las respuestas</summary>
+    <p class="es" style="margin:0">1. tengo (real) &middot; 2. fuera (hipotética) &middot; 3. cambiará (real) &middot; 4. hubiera (hipotética) &middot; 5. estaría (hipotética) &middot; 6. tiene (real, con mandato)</p>
+  </details>
+</section>
+
+<section class="step">
+  <p class="tag">Paso 3 &middot; 8 min</p>
+  <h3>Si usted fuera&hellip;</h3>
+  <p class="how">Answer for yourself first (3 min). Then compare with a partner, take a short note on what your partner said, and be ready to tell the class one thing you have in common. In the book this is Práctica D (p. 547); these are new questions.</p>
+  <table>
+    <tr><th style="width:44%">Si usted fuera&hellip;</th><th style="width:28%">Yo&hellip;</th><th>Mi compañero/a&hellip;</th></tr>
+    <tr><td class="es">1. una ciudad del mundo hispano, ¿cuál sería?</td><td><input class="f"></td><td><input class="f"></td></tr>
+    <tr><td class="es">2. un medio de comunicación, ¿sería un periódico, un noticiero o una red social?</td><td><input class="f"></td><td><input class="f"></td></tr>
+    <tr><td class="es">3. reportero/a, ¿sobre qué tema informaría?</td><td><input class="f"></td><td><input class="f"></td></tr>
+    <tr><td class="es">4. alcalde o alcaldesa de Baton Rouge, ¿qué cambiaría primero?</td><td><input class="f"></td><td><input class="f"></td></tr>
+    <tr><td class="es">5. un día de la semana, ¿cuál sería y por qué?</td><td><input class="f"></td><td><input class="f"></td></tr>
+  </table>
+  <div class="box-green">
+    <p style="margin:0" class="es"><em>Modelo:</em> &laquo;Si yo fuera una ciudad, <strong>sería</strong> Cartagena, porque me encanta el mar. Si mi compañero fuera una ciudad, <strong>sería</strong>&hellip; Los dos <strong>seríamos</strong> un sábado&raquo;.</p>
+  </div>
+</section>
+
+<section class="step">
+  <p class="tag">Paso 4 &middot; 10 min</p>
+  <h3>¿En qué circunstancias&hellip;?</h3>
+  <p class="how">Pairs. Take turns asking about each topic and answer with a full sentence. Write your partner&rsquo;s condition in the <em>él/ella</em> form. In the book this is Práctica F (p. 548); these are new topics.</p>
+  <div class="box-blue" style="margin-bottom:14px">
+    <p style="margin:0" class="es"><em>Modelo:</em> mudarse a otro estado &rarr;<br>E1: ¿En qué circunstancias <strong>se mudaría</strong> usted a otro estado?<br>E2: <strong>Me mudaría</strong> a otro estado si <strong>consiguiera</strong> un buen trabajo.</p>
+  </div>
+  <table>
+    <tr><th style="width:42%">Tema</th><th>Mi compañero/a lo haría si&hellip;</th></tr>
+    <tr><td class="es">1. participar en una huelga</td><td><input class="f"></td></tr>
+    <tr><td class="es">2. escribirle una carta al gobernador</td><td><input class="f"></td></tr>
+    <tr><td class="es">3. vivir un mes sin teléfono celular</td><td><input class="f"></td></tr>
+    <tr><td class="es">4. cambiar de carrera</td><td><input class="f"></td></tr>
+    <tr><td class="es">5. salir en el noticiero</td><td><input class="f"></td></tr>
+    <tr><td class="es">6. donar mucho dinero</td><td><input class="f"></td></tr>
+  </table>
+</section>
+
+<section class="step">
+  <p class="tag">Paso 5 &middot; 9 min</p>
+  <h3>Cadena de consecuencias</h3>
+  <p class="how">Pairs. Choose one beginning. One of you finishes the sentence; the other takes that result and turns it into the next condition. Write a chain of four sentences, then read it to another pair.</p>
+  <ul class="es">
+    <li>Si yo fuera alcalde o alcaldesa de Baton Rouge, &hellip;</li>
+    <li>Si LSU no tuviera exámenes finales, &hellip;</li>
+    <li>Si no existieran las redes sociales, &hellip;</li>
+    <li>Si todos los ciudadanos votaran en cada elección, &hellip;</li>
+  </ul>
+  <div class="box-green" style="margin-bottom:14px">
+    <p style="margin:0" class="es"><em>Modelo:</em> Si no existieran las redes sociales, <strong>leeríamos</strong> más la prensa. &rarr; Si <strong>leyéramos</strong> más la prensa, <strong>estaríamos</strong> mejor informados. &rarr; Si <strong>estuviéramos</strong> mejor informados, &hellip;</p>
+  </div>
+  <div class="box-blue">
+    <p style="margin:0" class="es"><strong>Palabras útiles:</strong> los ciudadanos &middot; el deber &middot; el derecho &middot; la ley &middot; votar &middot; el gobierno &middot; la prensa &middot; informar &middot; enterarse de &middot; la huelga &middot; la paz</p>
+    <textarea class="f" placeholder=""></textarea>
+  </div>
+</section>
+
+<section class="step">
+  <p class="tag">Si queda tiempo</p>
+  <h3>Dilemas</h3>
+  <p class="how">Groups of three. Choose one dilemma, agree on what you would do, and write it down. Then invent a new dilemma for another group. In the book this is Práctica G (p. 548); these are new dilemmas.</p>
+  <ol class="es">
+    <li>¿Qué harían ustedes si encontraran un teléfono celular en la biblioteca?<br><input class="f wide" style="max-width:520px"></li>
+    <li>¿Qué harían si un amigo publicara una noticia falsa en las redes sociales?<br><input class="f wide" style="max-width:520px"></li>
+    <li>¿Qué harían si fueran testigos de un choque cerca del campus?<br><input class="f wide" style="max-width:520px"></li>
+    <li>Nuestro dilema para otro grupo: ¿Qué harían ustedes si&hellip;<br><input class="f wide" style="max-width:520px"></li>
+  </ol>
+</section>
+
+<section class="step">
+  <p class="tag">Ayuda extra &middot; en clase o en casa</p>
+  <h3>¿Necesita más ayuda con las cláusulas con <em>si</em>?</h3>
+  <p class="how">Open what you need. If Paso 1 felt shaky, start with the first one.</p>
+  <details class="help">
+    <summary>1. Las formas, otra vez</summary>
+    <p><strong>Past subjunctive:</strong> take the <em>ellos</em> form of the preterite, drop <strong>-ron</strong>, add <span class="es"><strong>-ra, -ras, -ra, -ramos, -rais, -ran</strong></span>. <span class="es">tuvieron &rarr; tuviera &middot; fueron &rarr; fuera &middot; pidieron &rarr; pidiera</span>. The <em>nosotros</em> form carries an accent: <span class="es">tuviéramos</span>.</p>
+    <p style="margin:0"><strong>Conditional:</strong> the whole infinitive plus <span class="es"><strong>-ía, -ías, -ía, -íamos, -íais, -ían</strong></span>. <span class="es">votaría &middot; comería &middot; viviría</span>. Irregular stems, same endings: <span class="es">tendr-, podr-, pondr-, saldr-, vendr-, har-, dir-, sabr-, querr-, habr-</span>.</p>
+  </details>
+  <details class="help">
+    <summary>2. Lea más en nuestro libro abierto (gratis)</summary>
+    <ul style="margin:0">
+      <li><a href="https://louis.pressbooks.pub/sustainablespanish/chapter/el-pasado-del-subjuntivo/" target="_blank" rel="noopener">El pasado del subjuntivo</a> &mdash; <em>Spanish for a Sustainable World II</em>. The sections on <span class="es"><em>si</em></span> clauses that we skipped in Semana 13 are today&rsquo;s topic. Read them now.</li>
+      <li>In <em>Puntos de partida</em>: the Nota comunicativa on p. 547 and Prácticas D&ndash;H on pp. 547&ndash;548.</li>
+    </ul>
+  </details>
+</section>
+
+<section class="step">
+  <p class="tag">Paso 6 &middot; 4 min</p>
+  <h3>Boleto de salida</h3>
+  <p class="how">Index card, with your name. Draft it here first if you like.</p>
+  <ol>
+    <li><span class="es">Termine la oración: <em>Si yo pudiera cambiar una ley, &hellip;</em></span><br><textarea class="f" placeholder=""></textarea></li>
+    <li><span class="es">Termine la oración: <em>Si termino mis exámenes temprano, &hellip;</em></span><br><textarea class="f" placeholder=""></textarea></li>
+    <li>In English or Spanish: which two verb forms go together in a hypothetical <span class="es"><em>si</em></span> sentence, and which one comes right after <span class="es"><em>si</em></span>?<br><textarea class="f" placeholder=""></textarea></li>
+  </ol>
+</section>
+
+<footer>
+  <p style="margin:0 0 6px"><span class="pill">Tarea</span> <strong>For Wednesday, December 2:</strong> Connect &middot; Práctica H, p. 548.</p>
+  <p style="margin:0 0 6px">Start the practice exam for the final and bring your questions.</p>
+  <p style="margin:0">More practice: the <span class="es"><em>si</em></span> clause sections of <a href="https://louis.pressbooks.pub/sustainablespanish/chapter/el-pasado-del-subjuntivo/" target="_blank" rel="noopener">El pasado del subjuntivo</a> in our open textbook.</p>
+</footer>
+</div>
 <script>
-const KEY='span2102-si-30nov';
-const QUIZ=[
- {q:'Si mañana ___ tiempo, voy a ver el noticiero.',o:['tengo','tuviera','tendría'],a:'tengo',e:'Real: voy a ver is a plan that can happen, so si + present indicative.'},
- {q:'Si yo ___ gobernadora de Luisiana, bajaría el costo de la universidad.',o:['soy','fuera','sería'],a:'fuera',e:'Hypothetical: bajaría is conditional, so si + past subjunctive. Never si + conditional.'},
- {q:'Si los ciudadanos no votan, nada ___.',o:['cambiará','cambiaría','cambiara'],a:'cambiará',e:'Real: si + present (votan) goes with the present or the future in the result: cambiará.'},
- {q:'Si hubiera menos tráfico en Baton Rouge, nosotros ___ a clase a tiempo.',o:['llegamos','llegaríamos','llegáramos'],a:'llegaríamos',e:'Hypothetical: si + past subjunctive (hubiera) goes with the conditional: llegaríamos.'},
- {q:'Usted ___ más informado si leyera la prensa todos los días.',o:['estará','estaría','estuviera'],a:'estaría',e:'The si clause comes second, but it still has the past subjunctive (leyera), so the result is conditional: estaría.'},
- {q:'Si usted ___ alguna pregunta, escríbame un correo.',o:['tiene','tuviera','tendría'],a:'tiene',e:'Real: the result is a command (escríbame), so si + present indicative.'}
-];
-const PREG=['¿Qué haría usted si ganara la lotería?','¿Adónde iría si pudiera viajar a cualquier país hispano?','¿Qué ley cambiaría si fuera senador o senadora?','¿Qué haría si fuera testigo de un accidente?','¿De qué tema escribiría si fuera reportero o reportera?','¿Qué le pediría a la administración de LSU si pudiera hablar con ella?'];
-const $=id=>document.getElementById(id);
-function el(t,a,k){const e=document.createElement(t);for(const x in a||{}){if(x==='text')e.textContent=a[x];else e.setAttribute(x,a[x]);}(k||[]).forEach(c=>e.appendChild(typeof c==='string'?document.createTextNode(c):c));return e;}
-QUIZ.forEach((it,i)=>{const fs=el('fieldset',{},[el('legend',{text:(i+1)+'. '+it.q})]);it.o.forEach((o,j)=>fs.appendChild(el('label',{class:'opt'},[el('input',{type:'radio',name:'q'+i,value:o,id:'q'+i+'-'+j,'data-save':''}),el('span',{text:o})])));fs.appendChild(el('div',{class:'fb',id:'fb'+i,hidden:''}));$('quiz').appendChild(fs);});
-PREG.forEach((p,i)=>{$('entrevista').appendChild(el('tr',{},[el('th',{scope:'row',style:'background:#fff;color:#1c1917;font-weight:400',text:(i+1)+'. '+p}),el('td',{},[el('input',{type:'text',id:'e'+i+'a','data-save':'','aria-label':'Respuesta del compañero 1, pregunta '+(i+1)})]),el('td',{},[el('input',{type:'text',id:'e'+i+'b','data-save':'','aria-label':'Respuesta del compañero 2, pregunta '+(i+1)})])]));});
-function say(m){$('live').textContent='';setTimeout(()=>{$('live').textContent=m;},40);}
-function store(){const d={};document.querySelectorAll('[data-save]').forEach(e=>{if(e.type==='radio'){if(e.checked)d[e.name]=e.value;}else d[e.id]=e.value;});try{localStorage.setItem(KEY,JSON.stringify(d));$('saved').textContent='Guardado en este dispositivo';}catch(x){$('saved').textContent='';}}
-function load(){let d={};try{d=JSON.parse(localStorage.getItem(KEY)||'{}');}catch(x){}document.querySelectorAll('[data-save]').forEach(e=>{if(e.type==='radio'){if(d[e.name]===e.value)e.checked=true;}else if(d[e.id]!==undefined)e.value=d[e.id];});}
-load();
-document.addEventListener('input',e=>{if(e.target.matches('[data-save]'))store();});
-document.addEventListener('change',e=>{if(e.target.matches('[data-save]'))store();});
-$('check').addEventListener('click',()=>{let ok=0;QUIZ.forEach((it,i)=>{const r=document.querySelector('input[name="q'+i+'"]:checked'),fb=$('fb'+i),good=r&&r.value===it.a;if(good)ok++;fb.hidden=false;fb.className='fb '+(good?'ok':'bad');fb.textContent=(good?'✓ Correcto. ':(r?'✗ Incorrecto. ':'Sin respuesta. ')+'Respuesta: '+it.a+'. ')+it.e;fb.setAttribute('lang','en');});$('score').textContent=ok+' / '+QUIZ.length;say(ok+' de '+QUIZ.length+' correctas.');});
-document.querySelectorAll('.sz').forEach(b=>b.addEventListener('click',()=>{document.body.classList.remove('lg','xl');if(b.dataset.s)document.body.classList.add(b.dataset.s);document.querySelectorAll('.sz').forEach(x=>x.removeAttribute('aria-current'));b.setAttribute('aria-current','true');}));
-$('print').addEventListener('click',()=>window.print());
-$('dl').addEventListener('click',()=>{const v=id=>$(id).value.trim();let t='SPAN 2102 · Cláusulas con si · lunes 30 de noviembre\nNombre: '+v('nombre')+'\nSección: '+v('seccion')+'\n\nPASO 3\n';QUIZ.forEach((it,i)=>{const r=document.querySelector('input[name="q'+i+'"]:checked');t+=(i+1)+'. '+it.q.replace('___','['+(r?r.value:'—')+']')+'\n';});t+='\nPASO 4 · Cadena\n'+v('cadena')+'\n\nPASO 5 · Entrevista\n';PREG.forEach((p,i)=>{t+=(i+1)+'. '+p+'\n   1: '+v('e'+i+'a')+'\n   2: '+v('e'+i+'b')+'\n';});t+='\nPASO 6\n1. '+v('real')+'\n2. '+v('hipo')+'\n\nDos verdades y una mentira\n'+v('vm')+'\n';const a=el('a',{href:URL.createObjectURL(new Blob([t],{type:'text/plain;charset=utf-8'})),download:'SPAN2102_clausulas_con_si.txt'});document.body.appendChild(a);a.click();a.remove();});
-$('clear').addEventListener('click',()=>{if(!confirm('¿Borrar todas sus respuestas?'))return;document.querySelectorAll('[data-save]').forEach(e=>{if(e.type==='radio')e.checked=false;else e.value='';});document.querySelectorAll('.fb').forEach(f=>{f.hidden=true;});$('score').textContent='';try{localStorage.removeItem(KEY);}catch(x){}$('saved').textContent='';say('Respuestas borradas.');});
+(function(){
+  var KEY = "span2102:" + (document.body.dataset.page || location.pathname);
+  var fields = [];
+  var statusEl, saveTimer;
+
+  function init(){
+    statusEl = document.getElementById("status");
+    fields = Array.prototype.slice.call(document.querySelectorAll(".f"));
+    fields.forEach(function(el, i){
+      if(!el.dataset.k) el.dataset.k = "q" + i;
+      if(!el.getAttribute("aria-label")) el.setAttribute("aria-label", "Respuesta " + (i+1));
+      el.addEventListener("input", queueSave);
+    });
+    restore();
+    document.getElementById("btn-print").addEventListener("click", function(){ window.print(); });
+    document.getElementById("btn-download").addEventListener("click", download);
+    document.getElementById("btn-clear").addEventListener("click", clearAll);
+    window.addEventListener("beforeprint", mirrorForPrint);
+  }
+
+  function store(){
+    try{ return window.localStorage; }catch(e){ return null; }
+  }
+
+  function queueSave(){
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(save, 400);
+  }
+
+  function save(){
+    var s = store();
+    if(!s){ say("Este navegador no guarda; use Descargar o Imprimir."); return; }
+    var data = {};
+    fields.forEach(function(el){ if(el.value) data[el.dataset.k] = el.value; });
+    try{
+      s.setItem(KEY, JSON.stringify(data));
+      var t = new Date();
+      say("Guardado a las " + t.toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"}));
+    }catch(e){
+      say("No se pudo guardar. Descargue sus respuestas.");
+    }
+  }
+
+  function restore(){
+    var s = store();
+    if(!s){ say("Este navegador no guarda automáticamente."); return; }
+    var raw;
+    try{ raw = s.getItem(KEY); }catch(e){ raw = null; }
+    if(!raw){ say("Sus respuestas se guardan en este navegador."); return; }
+    try{
+      var data = JSON.parse(raw);
+      fields.forEach(function(el){ if(data[el.dataset.k]) el.value = data[el.dataset.k]; });
+      say("Recuperamos lo que escribió antes.");
+    }catch(e){ say("Sus respuestas se guardan en este navegador."); }
+  }
+
+  function clearAll(){
+    fields.forEach(function(el){ el.value = ""; });
+    var s = store();
+    if(s){ try{ s.removeItem(KEY); }catch(e){} }
+    say("Todo borrado.");
+  }
+
+  function mirrorForPrint(){
+    document.querySelectorAll("textarea.f").forEach(function(ta){
+      var box = ta.nextElementSibling;
+      if(!box || !box.classList.contains("answer-print")){
+        box = document.createElement("div");
+        box.className = "answer-print";
+        ta.parentNode.insertBefore(box, ta.nextSibling);
+      }
+      box.textContent = ta.value;
+    });
+  }
+
+  function download(){
+    var name = (document.getElementById("student-name") || {}).value || "";
+    var lines = [];
+    lines.push(document.title);
+    if(name) lines.push("Nombre: " + name);
+    lines.push("Fecha de descarga: " + new Date().toLocaleString());
+    lines.push("");
+    var current = "";
+    document.querySelectorAll("h3, .f").forEach(function(el){
+      if(el.tagName === "H3"){ current = el.textContent.trim(); lines.push(""); lines.push("== " + current + " =="); }
+      else if(el.value){ lines.push("  " + (el.dataset.q || el.dataset.k) + ": " + el.value); }
+    });
+    var blob = new Blob([lines.join("\n")], {type:"text/plain;charset=utf-8"});
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = (name ? name.replace(/[^\w\-]+/g,"_") + "-" : "") + (document.body.dataset.page || "respuestas") + ".txt";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+    say("Archivo descargado.");
+  }
+
+  function say(msg){ if(statusEl) statusEl.textContent = msg; }
+
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
 </script>
 </body>
 </html>
